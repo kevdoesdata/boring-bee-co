@@ -4,20 +4,6 @@
 
   // product blocks: comb toggle + add to bag
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  // little green hexagons that drift up slowly, like bubbles in honey
-  function spark(host,x,y,o){
-    if(reduce)return;o=o||{};
-    var i=document.createElement('i'),sz=o.size||(4+Math.random()*5);
-    i.style.cssText='left:'+x+'px;top:'+y+'px;width:'+sz+'px;height:'+sz+'px';
-    host.appendChild(i);
-    var dx=(Math.random()-.5)*14,rise=o.rise||(14+Math.random()*16),dur=o.dur||(2600+Math.random()*1600);
-    var an=i.animate([
-      {transform:'translate(0,0) rotate(0deg) scale(.4)',opacity:0},
-      {transform:'translate('+dx*.4+'px,'+(-rise*.3)+'px) rotate(40deg) scale(1)',opacity:o.op||.85,offset:.25},
-      {transform:'translate('+dx+'px,'+(-rise)+'px) rotate(110deg) scale(.7)',opacity:0}
-    ],{duration:dur,easing:'cubic-bezier(.3,.6,.4,1)'});
-    an.onfinish=function(){i.remove()};
-  }
   // sliding toggle. The pill behaves like a drop of honey: it never snaps free,
   // it keeps a thinning tail back to where it was until the tail finally lets go.
   // the tail is a band drawn between where the pill was and where it is now.
@@ -108,25 +94,8 @@
     seg.addEventListener('pointerup',end);seg.addEventListener('pointercancel',end);
   });
   document.querySelectorAll('.blk').forEach(function(blk){
-    var segs=blk.querySelectorAll('.seg button'),seg=blk.querySelector('.seg'),add=blk.querySelector('.add');
+    var segs=blk.querySelectorAll('.seg button'),seg=blk.querySelector('.seg');
     segs.forEach(function(b){b.addEventListener('click',function(){if(seg._swallow)return;choose(seg,blk,b)})});
-    // add to bag: a green fill grows from wherever the pointer enters
-    var ask=add.querySelector('.sk'),ht=null;
-    add.addEventListener('pointerenter',function(e){
-      var r=add.getBoundingClientRect();
-      add.style.setProperty('--d',(Math.hypot(r.width,r.height)*2.1)+'px');
-      add.style.setProperty('--mx',(e.clientX-r.left)+'px');add.style.setProperty('--my',(e.clientY-r.top)+'px');
-      if(reduce||ht)return;
-      ht=setInterval(function(){spark(ask,r.width*(.15+Math.random()*.7),r.height*(.5+Math.random()*.4),{size:3+Math.random()*3,rise:8+Math.random()*8,op:.7,dur:1800+Math.random()*900})},330);
-    });
-    add.addEventListener('pointerleave',function(e){
-      var r=add.getBoundingClientRect();
-      add.style.setProperty('--mx',Math.max(0,Math.min(r.width,e.clientX-r.left))+'px');add.style.setProperty('--my',Math.max(0,Math.min(r.height,e.clientY-r.top))+'px');
-      clearInterval(ht);ht=null;
-    });
-    add.addEventListener('click',function(){
-      var r=add.getBoundingClientRect();for(var k=0;k<8;k++)spark(ask,r.width*(.1+Math.random()*.8),r.height*(.4+Math.random()*.5),{size:4+Math.random()*4,rise:14+Math.random()*16,op:.9,dur:1400+Math.random()*700});
-    });
   });
 
 
@@ -212,7 +181,7 @@
     ];
     var segs=document.getElementById('segs'),labs=document.getElementById('labs'),whl=document.getElementById('whl'),svg=whl.querySelector('svg');
     var mid=document.getElementById('mid'),mm=document.getElementById('mm'),st=document.getElementById('st'),bl=document.getElementById('bl'),rs=document.getElementById('rs');
-    var mk=document.getElementById('mk'),hex=document.getElementById('hex'),prog=document.getElementById('prog'),str=document.getElementById('str'),anc=document.getElementById('anc'),spk=document.getElementById('spk');
+    var mk=document.getElementById('mk'),hex=document.getElementById('hex'),prog=document.getElementById('prog'),str=document.getElementById('str'),anc=document.getElementById('anc');
     function pt(r,a){a=(a-90)*Math.PI/180;return [C+r*Math.cos(a),C+r*Math.sin(a)]}
     function arc(r,a0,a1){var p=pt(r,a0),q=pt(r,a1);return 'M'+p[0].toFixed(2)+' '+p[1].toFixed(2)+'A'+r+' '+r+' 0 0 1 '+q[0].toFixed(2)+' '+q[1].toFixed(2)}
     var now=new Date(),cm=now.getMonth(),tl=[];
@@ -229,7 +198,6 @@
     var hx=[];for(var k=0;k<6;k++){var a=k*60*Math.PI/180;hx.push((7*Math.cos(a)).toFixed(2)+','+(7*Math.sin(a)).toFixed(2))}
     hex.setAttribute('points',hx.join(' '));hex.setAttribute('fill','var(--leaf)');
     var ap=pt(RI,today*360);anc.setAttribute('cx',ap[0]);anc.setAttribute('cy',ap[1]);
-    var reduceM=matchMedia('(prefers-reduced-motion:reduce)').matches;
     var fd=today,ft=today,running=false,grabbed=false,curM=-1,intro=false;
     function wrapD(d){d=((d%1)+1.5)%1-.5;return d}
     function render(){
@@ -251,21 +219,9 @@
     // honey-thick follow: the hexagon lags the pointer a little
     function tick(){
       var d=wrapD(ft-fd);fd=((fd+d*(grabbed?.16:.07))%1+1)%1;render();
-      if(grabbed&&Math.random()<.35&&!reduceM)trail();
       if(Math.abs(d)>.0004||grabbed)requestAnimationFrame(tick);else{running=false;fd=ft;render()}
     }
     function go(){if(!running){running=true;requestAnimationFrame(tick)}}
-    function trail(){
-      var p=pt(RI,fd*360),h=document.createElementNS(NS,'polygon'),sz=2+Math.random()*3;
-      var q=[];for(var k=0;k<6;k++){var a=k*60*Math.PI/180;q.push((sz*Math.cos(a)).toFixed(2)+','+(sz*Math.sin(a)).toFixed(2))}
-      h.setAttribute('points',q.join(' '));h.setAttribute('transform','translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+')');
-      var dx=(Math.random()-.5)*26,dy=(Math.random()-.5)*26;
-      spk.appendChild(h);
-      var an=h.animate([{transform:'translate('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px) scale(.3)',opacity:0},
-        {transform:'translate('+(p[0]+dx*.3).toFixed(1)+'px,'+(p[1]+dy*.3).toFixed(1)+'px) scale(1)',opacity:.8,offset:.2},
-        {transform:'translate('+(p[0]+dx).toFixed(1)+'px,'+(p[1]+dy).toFixed(1)+'px) scale(.5) rotate(90deg)',opacity:0}],{duration:1500+Math.random()*900,easing:'cubic-bezier(.3,.6,.4,1)'});
-      h.removeAttribute('transform');an.onfinish=function(){h.remove()};
-    }
     function fracAt(e){
       var r=svg.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
       return ((Math.atan2(dx,-dy)/(2*Math.PI))%1+1)%1;
