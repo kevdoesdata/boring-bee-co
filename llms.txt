@@ -1,0 +1,25 @@
+# Boring Bee Company
+
+> Raw, unheated, unfiltered honey from a family apiary in Deerfield Beach, Florida. Two seasonal flows a year, liquid or with comb, 1 lb jars, $25 each. Free pickup in Deerfield Beach; free shipping anywhere in the US.
+
+## Products
+
+- **Spring flow** — light & citrusy (orange blossom, saw palmetto, wild mango). 1 lb jar, $25, liquid or with comb. **Currently sold out.** Message the Facebook page to get first pick next spring.
+- **Fall flow** — dark & malty (Brazilian pepper, sea grape, melaleuca). 1 lb jar, $25, liquid or with comb. In stock:
+  - Buy liquid: https://buy.stripe.com/6oU5kD2iefTYgA42kB3Nm01
+  - Buy with comb: https://buy.stripe.com/dRmcN58GC5fk2Je2kB3Nm03
+
+Structured product data (price, availability, SKU) is published as schema.org JSON-LD on https://boringbeeco.com/.
+
+## About
+
+- Family-run apiary; every jar comes from hives the family keeps itself in Deerfield Beach, FL.
+- Free bee and swarm rescue: email boringbeecompany@gmail.com with a photo and the location.
+- Facebook: https://www.facebook.com/boringbeecompany
+
+## Policies
+
+- Pickup: free, Deerfield Beach, FL.
+- Shipping: free, anywhere in the US.
+- Payment: Stripe Payment Links only (buy.stripe.com); no other checkout path is used or authorized.
+- Contact: boringbeecompany@gmail.com

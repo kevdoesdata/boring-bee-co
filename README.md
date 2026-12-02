@@ -3,6 +3,9 @@
 Static site for Boring Bee Company, a family apiary in Deerfield Beach, FL.
 No build step, no server, no dependencies.
 
+See `BRAND.md` before changing layout, typography, color, motion, or copy — it's the
+project's style and build rules doc, not linked from the site itself.
+
 ```
 index.html        markup
 css/styles.css    all styles

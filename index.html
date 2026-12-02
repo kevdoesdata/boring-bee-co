@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://boring-bee-checkout.boringbeeco.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DR9VoaFpFR2JnGI8YaSwwWr+1Go+zpYNKYdfILT90mQ='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://boring-bee-checkout.boringbeeco.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boring Bee Co. | Raw honey from Deerfield Beach, FL</title>
@@ -28,7 +28,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261202c">
+<link rel="stylesheet" href="css/styles.css?v=20261202d">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Boring Bee Company",
+      "url": "https://boringbeeco.com/",
+      "logo": "https://boringbeeco.com/android-chrome-512x512.png",
+      "sameAs": ["https://www.facebook.com/boringbeecompany"]
+    },
+    {
+      "@type": "Product",
+      "name": "Spring Flow Raw Honey",
+      "description": "Light and citrusy raw honey from orange blossom, saw palmetto, and wild mango. Raw, unheated, unfiltered. 1 lb jar.",
+      "image": "https://boringbeeco.com/images/spring.webp",
+      "sku": "spring-flow",
+      "brand": { "@type": "Brand", "name": "Boring Bee Company" },
+      "url": "https://boringbeeco.com/#spring",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Liquid",
+          "price": "25.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/OutOfStock",
+          "url": "https://boringbeeco.com/#spring"
+        },
+        {
+          "@type": "Offer",
+          "name": "With comb",
+          "price": "25.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/OutOfStock",
+          "url": "https://boringbeeco.com/#spring"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "Fall Flow Raw Honey",
+      "description": "Dark and malty raw honey from Brazilian pepper, sea grape, and melaleuca. Raw, unheated, unfiltered. 1 lb jar.",
+      "image": "https://boringbeeco.com/images/fall.webp",
+      "sku": "fall-flow",
+      "brand": { "@type": "Brand", "name": "Boring Bee Company" },
+      "url": "https://boringbeeco.com/#fall",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Liquid",
+          "price": "25.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.stripe.com/6oU5kD2iefTYgA42kB3Nm01"
+        },
+        {
+          "@type": "Offer",
+          "name": "With comb",
+          "price": "25.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.stripe.com/dRmcN58GC5fk2Je2kB3Nm03"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <svg class="fx" width="0" height="0" aria-hidden="true"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -12" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></defs></svg>
@@ -45,7 +113,7 @@
       <a class="jar j-sp" href="#spring" data-k=".6" aria-label="Shop spring flow"><span class="flt"><span class="lift"><img src="images/hero-spring.webp" alt="" width="627" height="1000"></span></span><span class="gsh"></span></a>
       <a class="jar j-fa" href="#fall" data-k="1" aria-label="Shop fall flow"><span class="flt"><span class="lift"><img src="images/hero-fall.webp" alt="" width="637" height="1000"></span></span><span class="gsh"></span></a>
     </span>
-    <span class="l2"><span><span class="hl">Not boring</span> honey.</span></span></h1>
+    <span class="l2"><span><span class="hl-chip">Not boring</span> honey.</span></span></h1>
   <div class="sub"><span>Raw honey from our own hives in Deerfield Beach, Florida.</span><a href="#shop">Shop the two flows</a></div>
 </section>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -115,14 +183,14 @@
   <section class="duo" id="hives">
     <div class="ph"><img src="images/frame.webp" alt="A frame of comb covered in bees" width="600" height="800" loading="lazy"></div>
     <div>
-      <h2 class="big serif">Our hives, <em>our backyard.</em></h2>
+      <h2 class="big serif">Our hives, our own backyard.</h2>
       <p class="small">A family apiary in Deerfield Beach. Every jar comes from bees we keep ourselves.</p>
       <a class="lk" href="#hives">Meet the hives</a>
     </div>
   </section>
   <section class="duo flip" id="rescue">
     <div>
-      <h2 class="big serif">Found bees? <em>We&rsquo;ll move them. Free.</em></h2>
+      <h2 class="big serif">Found bees? We&rsquo;ll move them. <em class="hl-chip">Free.</em></h2>
       <p class="small">We rescue swarms and hives alive. Send a photo and where they are.</p>
       <a class="lk" href="mailto:boringbeecompany@gmail.com?subject=Bee%20rescue">Text or email us</a>
     </div>
