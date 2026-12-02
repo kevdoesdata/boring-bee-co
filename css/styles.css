@@ -195,8 +195,9 @@ button{font:inherit;color:inherit}
 .legend b{font:400 1.25rem/1.1 var(--serif);letter-spacing:var(--track)}
 .legend small{display:block;font-size:var(--fs-label);color:var(--mut)}
 .legend .mo2{font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
-.whl{position:relative;width:100%;aspect-ratio:1}
-.whl svg{width:100%;height:100%;overflow:visible}
+.whl{position:relative;width:100%;aspect-ratio:1;touch-action:none}
+.whl svg{width:100%;height:100%;overflow:visible;cursor:grab}
+.whl.grab svg{cursor:grabbing}
 .wseg{fill:none;stroke-width:44;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .7s var(--ease-honey)}
 .in .wseg{stroke-dashoffset:0}
 .wseg.sp{stroke:var(--spring)}.wseg.fa{stroke:var(--fall)}.wseg.rest{stroke:url(#hatch)}

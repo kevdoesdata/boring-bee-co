@@ -226,12 +226,17 @@
       var r=svg.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
       return ((Math.atan2(dx,-dy)/(2*Math.PI))%1+1)%1;
     }
-    mk.addEventListener('pointerdown',function(e){
-      e.preventDefault();grabbed=true;whl.classList.add('grab');mk.setPointerCapture(e.pointerId);ft=fracAt(e);go();
+    // grab anywhere on the dial, not just the small hexagon — much easier to
+    // catch with a thumb, and the pointer capture lives on the svg so a finger
+    // that drifts off the hexagon mid-drag doesn't drop the gesture
+    svg.addEventListener('pointerdown',function(e){
+      e.preventDefault();grabbed=true;whl.classList.add('grab');
+      try{svg.setPointerCapture(e.pointerId)}catch(_){}
+      ft=fracAt(e);go();
     });
-    mk.addEventListener('pointermove',function(e){if(grabbed)ft=fracAt(e)});
-    function rel(e){if(!grabbed)return;grabbed=false;whl.classList.remove('grab');try{mk.releasePointerCapture(e.pointerId)}catch(_){}go()}
-    mk.addEventListener('pointerup',rel);mk.addEventListener('pointercancel',rel);
+    svg.addEventListener('pointermove',function(e){if(grabbed)ft=fracAt(e)});
+    function rel(e){if(!grabbed)return;grabbed=false;whl.classList.remove('grab');try{svg.releasePointerCapture(e.pointerId)}catch(_){}go()}
+    svg.addEventListener('pointerup',rel);svg.addEventListener('pointercancel',rel);
     mk.addEventListener('dblclick',function(){ft=today;go()});
     mk.addEventListener('keydown',function(e){
       var step=e.key==='ArrowRight'||e.key==='ArrowUp'?1/24:e.key==='ArrowLeft'||e.key==='ArrowDown'?-1/24:0;
