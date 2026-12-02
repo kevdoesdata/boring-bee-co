@@ -19,6 +19,7 @@
   --leaf:#4a7a32;           /* the one accent: links, focus, the year hexagon */
   --leaf-soft:#688e4e;      /* accent on dark grounds, text selection */
   --leaf-bright:#86b862;    /* accent on molasses */
+  --sold-red:#b3261e;       /* sold-out tag: the one warning color, used sparingly */
 
   /* roles: what components use */
   --paper:var(--cream);--ink:var(--ink-brown);--mut:var(--bark);--ln:var(--wax);
@@ -168,6 +169,12 @@ button{font:inherit;color:inherit}
 .add .sk{position:absolute;inset:0;z-index:2;pointer-events:none}
 .add .sk i{position:absolute;display:block;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);opacity:0;will-change:transform,opacity;background:var(--cream-light)}.fa .add .sk i{background:var(--ink-brown)}
 .add .pr{font-family:var(--serif);font-weight:var(--wt);font-size:1.35rem;line-height:1;letter-spacing:0}
+.ribbon{position:absolute;z-index:3;top:1rem;left:1rem;background:var(--sold-red);color:var(--cream-light);font:700 var(--fs-label) var(--sans);letter-spacing:.05em;text-transform:uppercase;padding:.42rem .9rem;border-radius:var(--r-pill);box-shadow:var(--shadow-soft)}
+.sold-msg{font:700 var(--fs-note) var(--sans);color:var(--sold-red);margin:.6rem 0 0;line-height:1.4}
+.sold-msg a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.blk.soldout .seg{opacity:.4;pointer-events:none}
+.blk.soldout .add{opacity:.6;pointer-events:none;cursor:not-allowed;justify-content:center}
+.blk.soldout .add .pr{display:none}
 .note{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;padding:1rem 1.25rem;font-size:var(--fs-small);color:var(--mut);border-bottom:1px solid var(--ln)}
 
 /* hives / rescue */
