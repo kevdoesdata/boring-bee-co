@@ -42,10 +42,21 @@
     if(on!==blk.classList.contains('comb'))blk.classList.toggle('comb',on);
     var a=blk.querySelector('.add');
     if(a){
-      a.querySelector('.lbl').textContent=on?'Buy with comb':'Buy a jar';
-      var url=on?blk.dataset.buyComb:blk.dataset.buyLiquid;
-      // only ever send shoppers to a Stripe-hosted Payment Link
-      if(url&&STRIPE_LINK.test(url))a.href=url;
+      // some flows are sold out in one variant only (e.g. fall, with comb) --
+      // the whole-card .soldout class on .blk handles a flow that's out
+      // entirely; this handles just the one toggle state
+      var variantSoldOut=on&&blk.dataset.combSoldout==='true';
+      a.classList.toggle('variant-soldout',variantSoldOut);
+      if(variantSoldOut){
+        a.querySelector('.lbl').textContent='Sold out';
+        a.removeAttribute('href');a.setAttribute('aria-disabled','true');
+      }else{
+        a.removeAttribute('aria-disabled');
+        a.querySelector('.lbl').textContent=on?'Buy with comb':'Buy a jar';
+        var url=on?blk.dataset.buyComb:blk.dataset.buyLiquid;
+        // only ever send shoppers to a Stripe-hosted Payment Link
+        if(url&&STRIPE_LINK.test(url))a.href=url;
+      }
     }
   }
   document.querySelectorAll('.seg').forEach(function(seg){

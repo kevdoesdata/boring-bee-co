@@ -170,6 +170,10 @@ button{font:inherit;color:inherit}
 .blk.soldout .seg{opacity:.4;pointer-events:none}
 .blk.soldout .add{opacity:.6;pointer-events:none;cursor:not-allowed;justify-content:center}
 .blk.soldout .add .pr{display:none}
+.comb-note{display:none}
+.blk[data-comb-soldout="true"].comb .comb-note{display:block}
+.add.variant-soldout{opacity:.6;pointer-events:none;cursor:not-allowed;justify-content:center}
+.add.variant-soldout .pr{display:none}
 .note{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;padding:1rem 1.25rem;font-size:var(--fs-small);color:var(--mut);border-bottom:1px solid var(--ln)}
 
 /* hives / rescue */
